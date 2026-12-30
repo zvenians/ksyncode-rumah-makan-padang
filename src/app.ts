@@ -111,6 +111,8 @@ function basket() {
       total: sum,
     };
     save("pending", order);
+    dialog.inert = true;
+    dialog.oncancel = (e) => e.preventDefault();
     btn.disabled = true;
     btn.textContent = "Mengirim…";
     try {
@@ -123,6 +125,8 @@ function basket() {
       persist();
       location.assign("/pesanan");
     } finally {
+      dialog.inert = false;
+      dialog.oncancel = null;
       btn.disabled = false;
       btn.textContent = "Kirim pesanan demo";
     }
@@ -170,7 +174,14 @@ function draw() {
         return `<button class="portion" style="left:${center ? 50 : 50 + Math.cos(angle) * r}%;top:${center ? 50 : 50 + Math.sin(angle) * r}%;width:${center ? 42 : n > 6 ? 22 : 31}%" data-remove="${k}" aria-label="Angkat ${names[id]}"><img src="/lauk/${id}.webp" alt=""></button>`;
       })
       .join("") || "<span>Masih kosong.<br>Pilih laukmu!</span>";
-  $("#detail").textContent = describe(plate);
+  const hint = plate.items.some((i) => !menu[i].available)
+    ? "Lauk habis. Hapus dulu dari piring."
+    : n && !total(plate, menu)
+      ? "Tambahkan satu menu berbayar."
+      : n === 10
+        ? "Piring penuh."
+        : "";
+  $("#detail").textContent = [hint, describe(plate)].filter(Boolean).join(" ");
   $<HTMLButtonElement>("#addCart").disabled =
     !total(plate, menu) || plate.items.some((i) => !menu[i].available);
   $<HTMLInputElement>("#apart").checked = plate.apart;

@@ -92,6 +92,9 @@ export default async function store(req, res) {
         !["Bungkus", "Makan di sini"].includes(service) ||
         !Array.isArray(plates) ||
         !plates.length ||
+        !Number.isSafeInteger(b.total) ||
+        b.total < 1 ||
+        b.total > 30000000 ||
         plates.length > 20 ||
         plates.some(
           (p) =>
@@ -110,7 +113,8 @@ export default async function store(req, res) {
  receipt as (select sum(price) as total, bool_and(available) as ok from lines)
  insert into orders(id,plates,total,service) select ${id},${JSON.stringify(plates)}::jsonb,total,${service} from receipt where ok and total=${b.total} and total>0 and not exists (select 1 from jsonb_array_elements(${JSON.stringify(plates)}::jsonb) p where not exists (select 1 from jsonb_array_elements_text(p->'items') i join lines l on l.id=i::int where l.price>0)) on conflict do nothing returning total`;
       if (row) return send(row);
-      const [prior] = await sql`select total from orders where id=${id}`;
+      const [prior] =
+        await sql`select total from orders where id=${id} and service=${service} and plates=${JSON.stringify(plates)}::jsonb and total=${b.total}`;
       return prior
         ? send(prior)
         : fail(409, "Harga atau stok berubah. Muat ulang dan cek piringmu.");
