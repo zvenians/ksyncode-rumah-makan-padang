@@ -1,0 +1,8 @@
+node_modules
+dist
+generated_images
+.codex
+.vercel
+.env*
+!.env.example
+*.log

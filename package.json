@@ -1,0 +1,32 @@
+{
+  "name": "ksyncode-rumah-makan-padang",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "tsc && node build.mjs",
+    "lint": "biome lint src api && tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zvenians/ksyncode-rumah-makan-padang.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/zvenians/ksyncode-rumah-makan-padang/issues"
+  },
+  "homepage": "https://github.com/zvenians/ksyncode-rumah-makan-padang#readme",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource/anton": "6.0.1",
+    "@fontsource/caveat": "6.0.1",
+    "@neondatabase/serverless": "1.2.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "26.6.12",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  },
+  "private": true
+}
